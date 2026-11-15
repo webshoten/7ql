@@ -1,0 +1,43 @@
+{
+  // 7QL のサンプル(examples/basic)を、VS Code のデバッグから起動する設定。
+  // 「Server + Web」を選んで F5 を押すと、サーバーと画面の開発サーバーを同時に起動する。
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // 7ql のサーバー。resolver にブレークポイントを置いて、args や ctx の中身を確かめられる。
+      "name": "Server",
+      "type": "node",
+      "request": "launch",
+      "runtimeArgs": ["--import", "tsx"],
+      "program": "${workspaceFolder}/examples/basic/src/server/main.ts",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      // React の画面の開発サーバー(Vite)。http://localhost:5173 を開くと画面が表示される。
+      "name": "Web",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:web"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      // Chrome で画面を開き、App.tsx にブレークポイントを置けるようにする。「Server + Web」の起動後に使う。
+      "name": "Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/examples/basic/src/web"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Server + Web",
+      "configurations": ["Server", "Web"],
+      "stopAll": true
+    }
+  ]
+}

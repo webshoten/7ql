@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // サーバー側の schema.ts が node:fs/promises を使い、テストが node:test を使うため。
+    "types": ["node"]
+  },
+  "include": ["src", "test"]
+}

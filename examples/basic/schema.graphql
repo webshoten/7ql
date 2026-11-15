@@ -1,0 +1,20 @@
+type Query {
+  user(id: ID!): User
+}
+
+type User {
+  id: ID!
+  name: String!
+  age: Int!
+  nickname: String
+  posts: [Post!]!
+}
+
+type Post {
+  id: ID!
+  title: String!
+}
+
+type Mutation {
+  renameUser(id: ID!, name: String!): User!
+}

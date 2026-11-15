@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // サンプルのサーバーが 7ql/server を読み、7ql/server が node:fs を使うため。
+    "types": ["node"],
+    // src/web/ の React の画面(.tsx)を型検査するため。
+    "jsx": "react-jsx"
+  },
+  "include": ["src", "vite.config.ts"]
+}

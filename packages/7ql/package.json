@@ -1,0 +1,20 @@
+{
+  "name": "7ql",
+  "version": "0.0.0",
+  "description": "7QL — Types come to you.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./server": "./src/server/index.ts",
+    "./client": "./src/client/index.ts"
+  },
+  "dependencies": {
+    "graphql-http": "^1.23.1"
+  },
+  "peerDependencies": {
+    "graphql": "^17.0.0"
+  },
+  "devDependencies": {
+    "graphql": "^17.0.2"
+  }
+}
